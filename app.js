@@ -31,6 +31,7 @@ page('*', (ctx, next) => {
 page('/', () => page.redirect('/home'));
 page('/index.html', () => page.redirect('/home'));
 page('/home', loadHomeView);
+page('/bg', loadHomeView);
 page('/faq', loadFAQView);
 
 page('/help', loadHelpView);
