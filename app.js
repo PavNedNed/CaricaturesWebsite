@@ -2,7 +2,6 @@
 import page from "https://unpkg.com/page/page.mjs";
 
 import { loadHomeView } from "./src/views/homeView.js"
-import { loadBgView } from "./src/views/bgView.js"
 import { loadFAQView } from "./src/views/faqView.js";
 
 import { loadHelpView } from "./src/views/helpView.js"
@@ -32,7 +31,7 @@ page('*', (ctx, next) => {
 page('/', () => page.redirect('/home'));
 page('/index.html', () => page.redirect('/home'));
 page('/home', loadHomeView);
-page('/bg', loadBgView);
+page('/bg', () => page.redirect('/home'));
 page('/faq', loadFAQView);
 
 page('/help', loadHelpView);
