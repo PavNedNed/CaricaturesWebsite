@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+
+    <script>
+        var l = window.location;
+
+        // GitHub project pages need 1 segment.
+        // Custom domains need 0 segments.
+        var pathSegmentsToKeep =
+            l.hostname === 'pavnedned.github.io' ? 1 : 0;
+
+        l.replace(
+            l.protocol + '//' + l.hostname +
+            (l.port ? ':' + l.port : '') +
+            l.pathname.split('/')
+                .slice(0, 1 + pathSegmentsToKeep)
+                .join('/') +
+            '/?p=/' +
+            l.pathname.slice(1)
+                .split('/')
+                .slice(pathSegmentsToKeep)
+                .join('/')
+                .replace(/&/g, '~and~') +
+            (l.search ? '&q=' +
+                l.search.slice(1).replace(/&/g, '~and~') : '') +
+            l.hash
+        );
+    </script>
+</head>
+<body></body>
+</html>
