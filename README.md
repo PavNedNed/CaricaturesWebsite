@@ -1,3 +1,5 @@
+![My Screen](./images/preview.jpg)
+
 # CaricaturesWebsite
 Digital caricatures website
 
